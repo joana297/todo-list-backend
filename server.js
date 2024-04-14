@@ -1,7 +1,10 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
 var db = require("./database.js");
 const port = 8080;
+
+app.use(cors());
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`)
@@ -9,8 +12,15 @@ app.listen(port, () => {
 
 // API endpoints
 app.get('/', (req, res) => {
-    //res.json({ "message": "Ok" });
-    db.each();
+    db.selectQuery('SELECT id, title FROM lists')
+        .then(row => {
+            // Die Ergebnisse der SELECT-Anfrage als JSON zurückgeben
+            res.json(row);
+        })
+        .catch(err => {
+            console.error(err);
+            res.status(500).json({ error: 'Internal Server Error' });
+        });
 });
 
 app.route('/lists')
@@ -23,7 +33,7 @@ app.route('/lists')
 
 app.route('/lists/:id')
     .get((req, res) => {
-        res.json({ "id": req.params.id, "title": "Titel der Liste", "items": "[{todo items}]"})
+        res.json({ "id": req.params.id, "title": "Titel der Liste", "items": "[{todo items}]" })
     })
     .put((req, res) => {
         res.send('Update this to do list (e.g. title)')

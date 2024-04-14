@@ -3,6 +3,7 @@ const db = new sqlite3.Database(':memory:')
 
 db.serialize(() => {
     db.run(`CREATE TABLE lists (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT
         )`);
 
@@ -11,12 +12,23 @@ db.serialize(() => {
     for (let i = 0; i < 10; i++) {
         stmt.run(`Ipsum ${i}`)
     }
-
     stmt.finalize();
-
-    db.each('SELECT rowId as id, title FROM lists', (err, row) => {
-        console.log(`${row.id}: ${row.title}`);
-    });
 })
 
-module.exports = db;
+// Funktion zum Ausführen einer SELECT-Abfrage und Rückgabe der Ergebnisse
+function selectQuery(sql, params = []) {
+    return new Promise((resolve, reject) => {
+        db.all(sql, params, (err, rows) => {
+            if (err) {
+                reject(err);
+                return;
+            }
+            resolve(rows);
+        });
+        db.close();
+    });
+}
+
+module.exports = {
+    selectQuery
+};
