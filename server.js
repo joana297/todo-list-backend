@@ -1,22 +1,29 @@
-const express = require('express')
-const app = express()
-const port = 8080
+const express = require('express');
+const app = express();
+var db = require("./database.js");
+const port = 8080;
 
+app.listen(port, () => {
+    console.log(`Server running on port ${port}`)
+});
+
+// API endpoints
 app.get('/', (req, res) => {
-    res.send('Hello World!')
-})
+    //res.json({ "message": "Ok" });
+    db.each();
+});
 
 app.route('/lists')
     .get((req, res) => {
-        res.send('Get all to do lists');
+        res.json({ "lists": "[{alle Listen}]" })
     })
     .post((req, res) => {
-        res.send('Add a new to do list');
+        res.json({ "list": "{neue Liste}" })
     });
 
 app.route('/lists/:id')
     .get((req, res) => {
-        res.send('Get this to do list');
+        res.json({ "id": req.params.id, "title": "Titel der Liste", "items": "[{todo items}]"})
     })
     .put((req, res) => {
         res.send('Update this to do list (e.g. title)')
@@ -27,7 +34,7 @@ app.route('/lists/:id')
 
 app.route('/lists/:id/todos')
     .get((req, res) => {
-        res.send('Get all to dos from the lists');
+        res.send('Get all to dos from the list ' + req.params.id);
     })
     .post((req, res) => {
         res.send('Add a new to do to the list');
@@ -68,6 +75,3 @@ app.route('/notifications')
         res.send('Get all notifications');
     });
 
-app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
-})
