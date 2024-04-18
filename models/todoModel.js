@@ -1,8 +1,8 @@
-const db = require('../database'); // Annahme: Die Datenbankverbindung ist in database.js definiert
+const db = require('../database');
 
 const Todo = {
-  getAllLists: (callback) => {
-    db.all('SELECT * FROM lists', callback);
+  getAllToDos: (listTitle, callback) => {
+    db.all('SELECT * FROM lists WHERE title = ?', [listTitle], callback);
   },
 
   createList: (name, callback) => {
@@ -13,12 +13,5 @@ const Todo = {
 
   // Weitere Funktionen für To-Do-Einträge usw. hier hinzufügen...
 };
-
-class User extends Model {}
-User.init({
-  name: DataTypes.STRING,
-  email: DataTypes.STRING,
-  password: DataTypes.STRING
-}, { sequelize, modelName: 'user' });
 
 module.exports = Todo;
