@@ -1,34 +1,41 @@
-const sqlite3 = require('sqlite3').verbose()
-const db = new sqlite3.Database(':memory:')
+const sqlite3 = require('sqlite3').verbose();
+//const db = './todo.db';
 
-db.serialize(() => {
-    db.run(`CREATE TABLE lists (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        title TEXT
-        )`);
+const db = new sqlite3.Database(':memory:');
+/*const db = new sqlite3.Database(':memory:', (err) => {
+  if (err) {
+    console.error('Could not connect to database: ', err);
+  } else {
+    console.log('Connected to database');
+  }
+});*/
 
-    const stmt = db.prepare('INSERT INTO lists (title) VALUES (?)');
+db.run(`
+      CREATE TABLE lists (
+        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        title VARCHAR(50) NOT NULL
+      )
+    `);
 
-    for (let i = 0; i < 10; i++) {
-        stmt.run(`Ipsum ${i}`)
-    }
-    stmt.finalize();
-})
+db.run(`
+      CREATE TABLE todos (
+        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        list_id INTEGER NOT NULL,
+        parent_id INTEGER,
+        text TEXT NOT NULL,
+        is_done BOOLEAN,
+        FOREIGN KEY (list_id) REFERENCES lists(id)
+        FOREIGN KEY (parent_id) REFERENCES todos(id)
+      )
+    `);
 
-// Funktion zum Ausführen einer SELECT-Abfrage und Rückgabe der Ergebnisse
-function selectQuery(sql, params = []) {
-    return new Promise((resolve, reject) => {
-        db.all(sql, params, (err, rows) => {
-            if (err) {
-                reject(err);
-                return;
-            }
-            resolve(rows);
-        });
-        db.close();
-    });
-}
+db.run(`
+      CREATE TABLE notifications (
+        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        todo_id INTEGER NOT NULL,
+        date_time TEXT NOT NULL,
+        FOREIGN KEY (todo_id) REFERENCES todos(id)
+      )
+    `);
 
-module.exports = {
-    selectQuery
-};
+module.exports = db;
