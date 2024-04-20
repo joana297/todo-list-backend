@@ -38,6 +38,19 @@ const listController = {
     });
   },
 
+  updateList: (req, res) => {
+    const id = req.params.id;
+    const title = req.body.title;
+    List.updateList(id, title, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      }
+      res.json(list);
+    });
+  }
+
 };
 
 module.exports = listController;

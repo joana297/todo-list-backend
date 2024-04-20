@@ -11,6 +11,10 @@ const List = {
 
   createList: (title, callback) => {
     db.run('INSERT INTO lists (title) VALUES (?)', [title], callback);
+  },
+
+  updateList: (id, title, callback) => {
+    db.run('UPDATE lists SET title = ? WHERE ID = ?', [title, id], callback);
   }
 };
 
