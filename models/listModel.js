@@ -6,7 +6,7 @@ const List = {
   },
 
   getListById: (id, callback) => {
-    db.all('SELECT * FROM lists WHERE ID = ?', [id], callback);
+    db.all('SELECT * FROM lists WHERE id = ?', [id], callback);
   },
 
   createList: (title, callback) => {
@@ -14,8 +14,13 @@ const List = {
   },
 
   updateList: (id, title, callback) => {
-    db.run('UPDATE lists SET title = ? WHERE ID = ?', [title, id], callback);
+    db.run('UPDATE lists SET title = ? WHERE id = ?', [title, id], callback);
+  },
+
+  deleteList: (id, callback) => {
+    db.run('DELETE FROM lists WHERE id = ?', [id], callback);
   }
+
 };
 
 module.exports = List;

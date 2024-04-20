@@ -49,6 +49,18 @@ const listController = {
       }
       res.json(list);
     });
+  },
+
+  deleteList: (req, res) => {
+    const id = req.params.id;
+    List.deleteList(id, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      }
+      res.json(list);
+    });
   }
 
 };

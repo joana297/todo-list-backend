@@ -17,14 +17,14 @@ createTablesInDB(db);
 function createTablesInDB(db) {
     db.run(`
       CREATE TABLE IF NOT EXISTS lists (
-        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         title VARCHAR(50) NOT NULL
       )
     `);
 
     db.run(`
       CREATE TABLE IF NOT EXISTS todos (
-        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         list_id INTEGER NOT NULL,
         parent_id INTEGER,
         text VARCHAR(50) NOT NULL,
@@ -36,7 +36,7 @@ function createTablesInDB(db) {
 
     db.run(`
       CREATE TABLE IF NOT EXISTS notifications (
-        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         todo_id INTEGER NOT NULL,
         date_time TEXT NOT NULL,
         FOREIGN KEY (todo_id) REFERENCES todos(id)
