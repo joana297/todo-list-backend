@@ -1,20 +1,48 @@
 const Todo = require('../models/todoModel');
 
 const todoController = {
-  getAllLists: (req, res) => {
-    Todo.getAllLists((err, lists) => {
+  getAllTodos: (req, res) => {
+    Todo.getAllTodos((err, lists) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
+      } else {
+        res.json(lists);
       }
-      res.json(lists);
     });
   },
 
-  createList: (req, res) => {
-    const { name } = req.body;
-    Todo.createList(name, (err, list) => {
+  getAllTodosFromList: (req, res) => {
+    const list_id = req.params.list_id;
+    Todo.getAllTodosFromList(list_id, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      } else {
+        res.json(list);
+      }
+    });
+  },
+
+  getTodoById: (req, res) => {
+    const id = req.params.id;
+    Todo.getTodoById(id, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      } else {
+        res.json(list);
+      }
+    });
+  },
+
+  createTodo: (req, res) => {
+    const list_id = req.params.list_id;
+    const text = req.body.text;
+    Todo.createTodo(list_id, text, (err, list) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
@@ -24,7 +52,31 @@ const todoController = {
     });
   },
 
-  // Weitere Controller-Funktionen für To-Do-Einträge usw. hier hinzufügen...
+  updateTodo: (req, res) => {
+    const id = req.params.id;
+    const text = req.body.text;
+    Todo.updateTodo(id, text, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      }
+      res.json(list);
+    });
+  },
+
+  deleteTodo: (req, res) => {
+    const id = req.params.id;
+    Todo.deleteTodo(id, (err, list) => {
+      if (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal Server Error' });
+        return;
+      }
+      res.json(list);
+    });
+  }
+
 };
 
 module.exports = todoController;

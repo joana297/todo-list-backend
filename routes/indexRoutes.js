@@ -9,7 +9,7 @@ const router = express.Router();
 router.use(cors());
 
 router.use('/lists', listRoutes);
-router.use('/todos', todoRoutes);
+router.use('', todoRoutes);
 //router.use('/notifications', notificationRoutes);
 
 module.exports = router;

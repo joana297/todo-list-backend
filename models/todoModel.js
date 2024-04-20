@@ -1,17 +1,30 @@
 const db = require('../database');
 
 const Todo = {
-  getAllToDos: (listTitle, callback) => {
-    db.all('SELECT * FROM lists WHERE title = ?', [listTitle], callback);
+  getAllTodos: (callback) => {
+    db.all('SELECT * FROM todos', callback);
   },
 
-  createList: (name, callback) => {
-    db.run('INSERT INTO lists (name) VALUES (?)', [name], function (err) {
-      callback(err, { id: this.lastID, name });
-    });
+  getAllTodosFromList: (list_id, callback) => {
+    db.all('SELECT * FROM todos WHERE list_id = ?', [list_id], callback);
   },
 
-  // Weitere Funktionen für To-Do-Einträge usw. hier hinzufügen...
+  getTodoById: (id, callback) => {
+    db.all('SELECT * FROM todos WHERE id = ?', [id], callback);
+  },
+
+  createTodo: (list_id, text, callback) => {
+    db.run('INSERT INTO todos (list_id, text) VALUES (?, ?)', [list_id, text], callback);
+  },
+
+  updateTodo: (id, text, callback) => {
+    db.run('UPDATE todos SET text = ? WHERE id = ?', [text, id], callback);
+  },
+
+  deleteTodo: (id, callback) => {
+    db.run('DELETE FROM todos WHERE id = ?', [id], callback);
+  }
+
 };
 
 module.exports = Todo;
