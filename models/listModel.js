@@ -5,17 +5,13 @@ const List = {
     db.all('SELECT * FROM lists', callback);
   },
 
-  getAllToDos: (id, callback) => {
-    db.all('SELECT * FROM todos WHERE list_id = ?', [id], callback);
+  getListById: (id, callback) => {
+    db.all('SELECT * FROM lists WHERE ID = ?', [id], callback);
   },
 
-
-  /*createList: (name, callback) => {
-    db.run('INSERT INTO lists (name) VALUES (?)', [name], function (err) {
-      callback(err, { id: this.lastID, name });
-    });
-  },*/
-
+  createList: (title, callback) => {
+    db.run('INSERT INTO lists (title) VALUES (?)', [title], callback);
+  }
 };
 
 module.exports = List;

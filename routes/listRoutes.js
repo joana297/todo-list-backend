@@ -4,7 +4,7 @@ const listController = require('../controllers/listController');
 const router = express.Router();
 
 router.get('', listController.getAllLists);
-router.get('/2', listController.getAllToDos);
-//router.post('/lists', todoController.createList);
+router.get('/:id', listController.getListById); 
+router.post('', listController.createList);
 
 module.exports = router;

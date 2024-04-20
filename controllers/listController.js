@@ -13,21 +13,22 @@ const listController = {
     });
   },
 
-  getAllToDos: (req, res) => {
-    List.getAllToDos('1', (err, lists) => {
+  getListById: (req, res) => {
+    const id = req.params.id;
+    List.getListById(id, (err, list) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
       } else {
-        res.json(lists);
+        res.json(list);
       }
     });
   },
 
-  /*createList: (req, res) => {
-    const { name } = req.body;
-    Todo.createList(name, (err, list) => {
+  createList: (req, res) => {
+    const title = req.body.title;
+    List.createList(title, (err, list) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
@@ -35,7 +36,7 @@ const listController = {
       }
       res.json(list);
     });
-  },*/
+  },
 
 };
 
