@@ -8,8 +8,8 @@ const router = express.Router();
 
 router.use(cors());
 
-router.use('/lists', listRoutes);
+router.use('', listRoutes);
 router.use('', todoRoutes);
-//router.use('/notifications', notificationRoutes);
+router.use('', notificationRoutes);
 
 module.exports = router;

@@ -29,7 +29,7 @@ function createTablesInDB(db) {
         parent_id INTEGER,
         text VARCHAR(50) NOT NULL,
         is_done BOOLEAN,
-        FOREIGN KEY (list_id) REFERENCES lists(id)
+        FOREIGN KEY (list_id) REFERENCES lists(id),
         FOREIGN KEY (parent_id) REFERENCES todos(id)
       )
     `);
@@ -38,7 +38,7 @@ function createTablesInDB(db) {
       CREATE TABLE IF NOT EXISTS notifications (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         todo_id INTEGER NOT NULL,
-        date_time TEXT NOT NULL,
+        date_time VARCHAR(50) NOT NULL,
         FOREIGN KEY (todo_id) REFERENCES todos(id)
       )
     `);
@@ -58,6 +58,14 @@ function fillInTestData(db) {
     ('1', 'Hello World'),
     ('2', 'Test 1'),
     ('3', 'Test 2')
+  `);
+
+  db.run(`
+    INSERT INTO notifications (todo_id, date_time) VALUES
+    ('1', 'My first Notification'),
+    ('1', '22.04.24 23:00'),
+    ('2', 'Notification 1'),
+    ('3', 'Notification 2')
   `);
 }
 

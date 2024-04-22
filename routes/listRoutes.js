@@ -3,10 +3,10 @@ const listController = require('../controllers/listController');
 
 const router = express.Router();
 
-router.get('', listController.getAllLists);
-router.get('/:id', listController.getListById); 
-router.post('', listController.createList);
-router.patch('/:id', listController.updateList);
-router.delete('/:id', listController.deleteList);
+router.get('/lists', listController.getAllLists);
+router.get('/lists/:id', listController.getListById); 
+router.post('/lists', listController.createList);
+router.patch('/lists/:id', listController.updateList);
+router.delete('/lists/:id', listController.deleteList);
 
 module.exports = router;

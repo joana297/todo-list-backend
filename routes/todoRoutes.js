@@ -1,9 +1,7 @@
-
 const express = require('express');
 const todoController = require('../controllers/todoController');
 
 const router = express.Router();
-
 
 router.get('/todos', todoController.getAllTodos);
 router.get('/lists/:list_id/todos', todoController.getAllTodosFromList);
