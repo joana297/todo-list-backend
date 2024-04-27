@@ -22,6 +22,7 @@ const Todo = {
   },
 
   deleteTodo: (id, callback) => {
+    db.run('DELETE FROM notifications WHERE todo_id = ?', [id], callback);
     db.run('DELETE FROM todos WHERE id = ?', [id], callback);
   }
 

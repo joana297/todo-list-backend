@@ -40,9 +40,10 @@ const notificationController = {
   },
 
   createNotification: (req, res) => {
+    const list_id = req.params.list_id;
     const todo_id = req.params.todo_id;
     const date_time = req.body.date_time;
-    Notification.createNotification(todo_id, date_time, (err, list) => {
+    Notification.createNotification(list_id, todo_id, date_time, (err, list) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });

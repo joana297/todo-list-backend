@@ -37,8 +37,10 @@ function createTablesInDB(db) {
     db.run(`
       CREATE TABLE IF NOT EXISTS notifications (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        list_id INTEGER NOT NULL,
         todo_id INTEGER NOT NULL,
         date_time VARCHAR(50) NOT NULL,
+        FOREIGN KEY (list_id) REFERENCES lists(id),
         FOREIGN KEY (todo_id) REFERENCES todos(id)
       )
     `);
@@ -61,11 +63,11 @@ function fillInTestData(db) {
   `);
 
   db.run(`
-    INSERT INTO notifications (todo_id, date_time) VALUES
-    ('1', 'My first Notification'),
-    ('1', '22.04.24 23:00'),
-    ('2', 'Notification 1'),
-    ('3', 'Notification 2')
+    INSERT INTO notifications (list_id, todo_id, date_time) VALUES
+    ('1', '1', 'My first Notification'),
+    ('1', '1', '22.04.24 23:00'),
+    ('1', '2', 'Notification 1'),
+    ('2', '3', 'Notification 2')
   `);
 }
 

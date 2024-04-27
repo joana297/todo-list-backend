@@ -18,6 +18,8 @@ const List = {
   },
 
   deleteList: (id, callback) => {
+    db.run('DELETE FROM notifications WHERE list_id = ?', [id], callback);
+    db.run('DELETE FROM todos WHERE list_id = ?', [id], callback);
     db.run('DELETE FROM lists WHERE id = ?', [id], callback);
   }
 

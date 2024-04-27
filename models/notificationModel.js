@@ -13,8 +13,8 @@ const Notification = {
     db.all('SELECT * FROM notifications WHERE id = ?', [id], callback);
   },
 
-  createNotification: (todo_id, date_time, callback) => {
-    db.run('INSERT INTO notifications (todo_id, date_time) VALUES (?, ?)', [todo_id, date_time], callback);
+  createNotification: (list_id, todo_id, date_time, callback) => {
+    db.run('INSERT INTO notifications (list_id, todo_id, date_time) VALUES (?, ?, ?)', [list_id, todo_id, date_time], callback);
   },
 
   updateNotification: (id, date_time, callback) => {
