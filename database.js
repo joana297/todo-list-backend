@@ -1,40 +1,35 @@
 const sqlite3 = require('sqlite3').verbose();
-//const db = './todo.db';
 
-//const db = new sqlite3.Database(':memory:');
-const db = new sqlite3.Database('./test.db');
-createTablesInDB(db);
-//fillInTestData(db);
-
-/*const db = new sqlite3.Database(':memory:', (err) => {
+const db = new sqlite3.Database('./test.db', (err) => {
   if (err) {
     console.error('Could not connect to database: ', err);
   } else {
     console.log('Connected to database');
   }
-});*/
+});
+
+createTablesInDB(db);
+//fillInTestData(db);
 
 function createTablesInDB(db) {
-    db.run(`
+  db.run(`
       CREATE TABLE IF NOT EXISTS lists (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title VARCHAR(50) NOT NULL
       )
     `);
 
-    db.run(`
+  db.run(`
       CREATE TABLE IF NOT EXISTS todos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         list_id INTEGER NOT NULL,
-        parent_id INTEGER,
         text VARCHAR(50) NOT NULL,
         is_done BOOLEAN,
         FOREIGN KEY (list_id) REFERENCES lists(id),
-        FOREIGN KEY (parent_id) REFERENCES todos(id)
       )
     `);
 
-    db.run(`
+  db.run(`
       CREATE TABLE IF NOT EXISTS notifications (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         list_id INTEGER NOT NULL,
@@ -47,14 +42,14 @@ function createTablesInDB(db) {
 }
 
 function fillInTestData(db) {
-    db.run(`
+  db.run(`
     INSERT INTO lists (title) VALUES
     ('To-Do List 1'),
     ('To-Do List 2'),
     ('To-Do List 3')
   `);
 
-    db.run(`
+  db.run(`
     INSERT INTO todos (list_id, text) VALUES
     ('1', 'My first To Do'),
     ('1', 'Hello World'),
