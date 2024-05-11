@@ -55,7 +55,8 @@ const todoController = {
   updateTodo: (req, res) => {
     const id = req.params.id;
     const text = req.body.text;
-    Todo.updateTodo(id, text, (err, list) => {
+    const is_done = req.body.is_done;
+    Todo.updateTodo(id, text, is_done, (err, list) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });

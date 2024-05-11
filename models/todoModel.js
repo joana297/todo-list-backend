@@ -17,8 +17,8 @@ const Todo = {
     db.run('INSERT INTO todos (list_id, text) VALUES (?, ?)', [list_id, text], callback);
   },
 
-  updateTodo: (id, text, callback) => {
-    db.run('UPDATE todos SET text = ? WHERE id = ?', [text, id], callback);
+  updateTodo: (id, text, is_done, callback) => {
+    db.run('UPDATE todos SET text = ?, is_done = ? WHERE id = ?', [text, is_done, id], callback);
   },
 
   deleteTodo: (id, callback) => {

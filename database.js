@@ -1,6 +1,6 @@
 const sqlite3 = require('sqlite3').verbose();
 
-const db = new sqlite3.Database('./test.db', (err) => {
+const db = new sqlite3.Database('./todos.db', (err) => {
   if (err) {
     console.error('Could not connect to database: ', err);
   } else {
@@ -25,7 +25,7 @@ function createTablesInDB(db) {
         list_id INTEGER NOT NULL,
         text VARCHAR(50) NOT NULL,
         is_done BOOLEAN,
-        FOREIGN KEY (list_id) REFERENCES lists(id),
+        FOREIGN KEY (list_id) REFERENCES lists(id)
       )
     `);
 
