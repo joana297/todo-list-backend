@@ -24,7 +24,7 @@ function createTablesInDB(db) {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         list_id INTEGER NOT NULL,
         text VARCHAR(50) NOT NULL,
-        is_done BOOLEAN,
+        is_done BOOLEAN DEFAULT 0,
         FOREIGN KEY (list_id) REFERENCES lists(id)
       )
     `);

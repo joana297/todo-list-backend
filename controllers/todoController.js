@@ -2,13 +2,13 @@ const Todo = require('../models/todoModel');
 
 const todoController = {
   getAllTodos: (req, res) => {
-    Todo.getAllTodos((err, lists) => {
+    Todo.getAllTodos((err, todos) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
       } else {
-        res.json(lists);
+        res.json(todos);
       }
     });
   },
