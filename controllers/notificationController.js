@@ -1,11 +1,10 @@
 const Notification = require('../models/notificationModel');
 
 const notificationController = {
-  getAllNotifications: (res) => {
+  getAllNotifications: (req, res) => {
     Notification.getAllNotifications((err, notifications) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-        return;
       } else if (notifications.length > 0) {
         res.status(200).json({ notifications: notifications });
       } else {

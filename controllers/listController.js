@@ -1,11 +1,10 @@
 const List = require('../models/listModel');
 
 const listController = {
-  getAllLists: (res) => {
+  getAllLists: (req, res) => {
     List.getAllLists((err, lists) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-        return;
       } else if (lists.length > 0) {
         res.status(200).json({ lists: lists });
       } else {

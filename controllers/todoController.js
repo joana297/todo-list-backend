@@ -1,7 +1,7 @@
 const Todo = require('../models/todoModel');
 
 const todoController = {
-  getAllTodos: (res) => {
+  getAllTodos: (req, res) => {
     Todo.getAllTodos((err, todos) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
