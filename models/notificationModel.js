@@ -9,7 +9,7 @@ const Notification = {
     db.all('SELECT * FROM notifications WHERE todo_id = ?', [todo_id], callback);
   },
 
-  getNotificationsById: (id, callback) => {
+  getNotificationById: (id, callback) => {
     db.all('SELECT * FROM notifications WHERE id = ?', [id], callback);
   },
 

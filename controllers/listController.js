@@ -8,7 +8,7 @@ const listController = {
       } else if (lists.length > 0) {
         res.status(200).json({ lists: lists });
       } else {
-        res.status(404).json({ error: 'Lists not found' });
+        res.status(404).json({ error: 'Lists not found', lists: [] });
       }
     });
   },
@@ -18,11 +18,10 @@ const listController = {
     List.getListById(id, (err, list) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-        return;
       } else if (list.length > 0) {
         res.status(200).json({ list: list });
       } else {
-        res.status(404).json({ error: 'List not found' });
+        res.status(404).json({ error: 'List not found', list: {} });
       }
     });
   },
@@ -32,15 +31,18 @@ const listController = {
     List.createList(title, (err) => {
       if (err) {
         console.error(err);
-        return res.status(500).json({ error: 'Internal Server Error' });
+        res.status(500).json({ error: 'Internal Server Error' });
+      } else {
+        List.getAllLists((err, lists) => {
+          if (err) {
+            res.status(500).json({ error: 'Internal Server Error' });
+          } else if (lists.length > 0) {
+            res.status(201).json({ list: lists.at(lists.length - 1) });
+          } else {
+            res.status(404).json({ error: 'List not found', list: {} });
+          }
+        });
       }
-
-      List.getAllLists(((err, list) => {
-        if (err) {
-          return res.status(500).json({ error: 'Internal Server Error' });
-        }
-        res.status(201).json({ list: list.at(list.length - 1) });
-      }));
     });
   },
 
@@ -51,30 +53,39 @@ const listController = {
     List.getListById(id, (err, list) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-        return;
       } else if (list.length > 0) {
         List.updateList(id, title, (err) => {
           if (err) {
             console.error(err);
-            return res.status(500).json({ error: 'Internal Server Error' });
+            res.status(500).json({ error: 'Internal Server Error' });
+          } else {
+            res.status(200).json({ list: list });
           }
-          res.status(200).json({ list: list });
         });
       } else {
-        res.status(404).json({ error: 'List not found' });
+        res.status(404).json({ error: 'List not found', list: {} });
       }
     });
   },
 
   deleteList: (req, res) => {
     const id = req.params.id;
-    List.deleteList(id, (err) => {
+
+    List.getListById(id, (err, list) => {
       if (err) {
-        console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
-        return;
+      } else if (list.length > 0) {
+        List.deleteList(id, (err) => {
+          if (err) {
+            console.error(err);
+            res.status(500).json({ error: 'Internal Server Error' });
+          } else {
+            res.status(200);
+          }
+        });
+      } else {
+        res.status(404).json({ error: 'List not found', list: {} });
       }
-      res.json();
     });
   }
 };

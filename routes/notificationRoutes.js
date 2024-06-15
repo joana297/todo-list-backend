@@ -4,7 +4,7 @@ const notificationController = require('../controllers/notificationController');
 const router = express.Router();
 
 router.get('/notifications', notificationController.getAllNotifications);
-router.get('/lists/:list_id/todos/:todo_id/notifications/:id', notificationController.getNotificationsById);
+router.get('/lists/:list_id/todos/:todo_id/notifications/:id', notificationController.getNotificationById);
 router.get('/lists/:list_id/todos/:todo_id/notifications', notificationController.getAllNotificationsFromTodo); 
 router.post('/lists/:list_id/todos/:todo_id/notifications', notificationController.createNotification);
 router.put('/lists/:list_id/todos/:todo_id/notifications/:id', notificationController.updateNotification);
