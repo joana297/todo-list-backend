@@ -1,40 +1,43 @@
 const Todo = require('../models/todoModel');
 
 const todoController = {
-  getAllTodos: (req, res) => {
+  getAllTodos: (res) => {
     Todo.getAllTodos((err, todos) => {
       if (err) {
-        console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
+      } else if (todos.length > 0) {
+        res.status(200).json({ todos: todos });
       } else {
-        res.json(todos);
+        res.status(404).json({ error: 'Todos not found' });
       }
     });
   },
 
   getAllTodosFromList: (req, res) => {
     const list_id = req.params.list_id;
-    Todo.getAllTodosFromList(list_id, (err, list) => {
+    Todo.getAllTodosFromList(list_id, (err, todos) => {
       if (err) {
-        console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
+      } else if (todos.length > 0) {
+        res.status(200).json({ todos: todos });
       } else {
-        res.json(list);
+        res.status(404).json({ error: 'Todos not found' });
       }
     });
   },
 
   getTodoById: (req, res) => {
     const id = req.params.id;
-    Todo.getTodoById(id, (err, list) => {
+    Todo.getTodoById(id, (err, todo) => {
       if (err) {
-        console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
+      } else if (todo.length > 0) {
+        res.status(200).json({ todo: todo });
       } else {
-        res.json(list);
+        res.status(404).json({ error: 'Todo not found' });
       }
     });
   },
@@ -42,13 +45,17 @@ const todoController = {
   createTodo: (req, res) => {
     const list_id = req.params.list_id;
     const text = req.body.text;
-    Todo.createTodo(list_id, text, (err, list) => {
+    Todo.createTodo(list_id, text, (err) => {
       if (err) {
         console.error(err);
-        res.status(500).json({ error: 'Internal Server Error' });
-        return;
+        return res.status(500).json({ error: 'Internal Server Error' });
       }
-      res.json(list);
+      Todo.getAllTodosFromList(list_id, (err, todos) => {
+        if (err) {
+          return res.status(500).json({ error: 'Internal Server Error' });
+        }
+        res.status(201).json({ todo: todos.at(todos.length - 1) });
+      })
     });
   },
 
@@ -56,28 +63,36 @@ const todoController = {
     const id = req.params.id;
     const text = req.body.text;
     const is_done = req.body.is_done;
-    Todo.updateTodo(id, text, is_done, (err, list) => {
+    Todo.getTodoById(id, (err, todo) => {
       if (err) {
-        console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
+      } else if (todo.length > 0) {
+        Todo.updateTodo(id, text, is_done, (err) => {
+          if (err) {
+            console.error(err);
+            res.status(500).json({ error: 'Internal Server Error' });
+            return;
+          }
+          res.status(200).json({ todo: todo });
+        });
+      } else {
+        res.status(404).json({ error: 'Todo not found' });
       }
-      res.json(list);
     });
   },
 
   deleteTodo: (req, res) => {
     const id = req.params.id;
-    Todo.deleteTodo(id, (err, list) => {
+    Todo.deleteTodo(id, (err) => {
       if (err) {
         console.error(err);
         res.status(500).json({ error: 'Internal Server Error' });
         return;
       }
-      res.json(list);
+      res.json();
     });
   }
-
 };
 
 module.exports = todoController;
