@@ -60,29 +60,6 @@ const notificationController = {
     });
   },
 
-  updateTodo: (req, res) => {
-    const id = req.params.id;
-    const text = req.body.text;
-    const is_done = req.body.is_done;
-    Todo.getTodoById(id, (err, todo) => {
-      if (err) {
-        res.status(500).json({ error: 'Internal Server Error' });
-        return;
-      } else if (todo.length > 0) {
-        Todo.updateTodo(id, text, is_done, (err) => {
-          if (err) {
-            console.error(err);
-            res.status(500).json({ error: 'Internal Server Error' });
-            return;
-          }
-          res.status(200).json({ todo: todo });
-        });
-      } else {
-        res.status(404).json({ error: 'Todo not found' });
-      }
-    });
-  },
-
   updateNotification: (req, res) => {
     const id = req.params.id;
     const date_time = req.body.date_time;
