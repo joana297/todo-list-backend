@@ -69,7 +69,7 @@ const listController = {
   },
 
   deleteList: (req, res) => {
-    const id = req.params.id;
+    const id = req.params.id; 
 
     List.getListById(id, (err, list) => {
       if (err) {
