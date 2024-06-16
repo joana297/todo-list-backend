@@ -5,10 +5,10 @@ const todoController = {
     Todo.getAllTodos((err, todos) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-      } else if (todos.length > 0) {
+      } else if (todos != null) {
         res.status(200).json({ todos: todos });
       } else {
-        res.status(404).json({ error: 'Todos not found', todos: [] });
+        res.status(404).json({ error: 'Todos not found'});
       }
     });
   },
@@ -18,10 +18,10 @@ const todoController = {
     Todo.getAllTodosFromList(list_id, (err, todos) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-      } else if (todos.length > 0) {
+      } else if (todos != null) {
         res.status(200).json({ todos: todos });
       } else {
-        res.status(404).json({ error: 'Todos not found', todos: [] });
+        res.status(404).json({ error: 'Todos not found'});
       }
     });
   },
@@ -34,7 +34,7 @@ const todoController = {
       } else if (todo.length > 0) {
         res.status(200).json({ todo: todo });
       } else {
-        res.status(404).json({ error: 'Todo not found', todo: {} });
+        res.status(404).json({ error: 'Todo not found'});
       }
     });
   },
@@ -53,7 +53,7 @@ const todoController = {
           } else if (todos.length > 0) {
             res.status(201).json({ todo: todos.at(todos.length - 1) });
           } else {
-            res.status(404).json({ error: 'Todos not found', todo: {} });
+            res.status(404).json({ error: 'Todos not found'});
           }
         })
       }
@@ -78,7 +78,7 @@ const todoController = {
           }
         });
       } else {
-        res.status(404).json({ error: 'Todo not found', todo: {} });
+        res.status(404).json({ error: 'Todo not found'});
       }
     });
   },
@@ -94,11 +94,11 @@ const todoController = {
             console.error(err);
             res.status(500).json({ error: 'Internal Server Error' });
           } else {
-            res.status(200);
+            res.status(200).json();
           }
         });
       } else {
-        res.status(404).json({ error: 'Todo not found', todo: {} });
+        res.status(404).json({ error: 'Todo not found' });
       }
     });
   }

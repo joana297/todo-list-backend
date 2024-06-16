@@ -5,10 +5,10 @@ const notificationController = {
     Notification.getAllNotifications((err, notifications) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-      } else if (notifications.length > 0) {
+      } else if (notifications != null) {
         res.status(200).json({ notifications: notifications });
       } else {
-        res.status(404).json({ error: 'Notifications not found', notifications: [] });
+        res.status(404).json({ error: 'Notifications not found' });
       }
     });
   },
@@ -18,10 +18,10 @@ const notificationController = {
     Notification.getAllNotificationsFromTodo(todo_id, (err, notifications) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-      } else if (notifications.length > 0) {
+      } else if (notifications != null) {
         res.status(200).json({ notifications: notifications });
       } else {
-        res.status(404).json({ error: 'Notifications not found', notifications: [] });
+        res.status(404).json({ error: 'Notifications not found' });
       }
     });
   },
@@ -34,7 +34,7 @@ const notificationController = {
       } else if (notification.length > 0) {
         res.status(200).json({ notification: notification });
       } else {
-        res.status(404).json({ error: 'Notification not found', notification: {} });
+        res.status(404).json({ error: 'Notification not found' });
       }
     });
   },
@@ -54,7 +54,7 @@ const notificationController = {
           } else if (notifications.length > 0) {
             res.status(201).json({ notification: notifications.at(notifications.length - 1) });
           } else {
-            res.status(404).json({ error: 'Notification not found', notification: {} });
+            res.status(404).json({ error: 'Notification not found' });
           }
         })
       }
@@ -78,7 +78,7 @@ const notificationController = {
           }
         });
       } else {
-        res.status(404).json({ error: 'Notification not found', notification: {} });
+        res.status(404).json({ error: 'Notification not found' });
       }
     });
   },
@@ -95,11 +95,11 @@ const notificationController = {
             console.error(err);
             res.status(500).json({ error: 'Internal Server Error' });
           } else {
-            res.status(200);
+            res.status(200).json();
           }
         });
       } else {
-        res.status(404).json({ error: 'Notification not found', notification: {} });
+        res.status(404).json({ error: 'Notification not found' });
       }
     });
   }

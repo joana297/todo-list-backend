@@ -5,10 +5,10 @@ const listController = {
     List.getAllLists((err, lists) => {
       if (err) {
         res.status(500).json({ error: 'Internal Server Error' });
-      } else if (lists.length > 0) {
+      } else if (lists != null) {
         res.status(200).json({ lists: lists });
       } else {
-        res.status(404).json({ error: 'Lists not found', lists: [] });
+        res.status(404).json({ error: 'Lists not found' });
       }
     });
   },
@@ -21,7 +21,7 @@ const listController = {
       } else if (list.length > 0) {
         res.status(200).json({ list: list });
       } else {
-        res.status(404).json({ error: 'List not found', list: {} });
+        res.status(404).json({ error: 'List not found' });
       }
     });
   },
@@ -36,10 +36,10 @@ const listController = {
         List.getAllLists((err, lists) => {
           if (err) {
             res.status(500).json({ error: 'Internal Server Error' });
-          } else if (lists.length > 0) {
+          } else if (lists != null) {
             res.status(201).json({ list: lists.at(lists.length - 1) });
           } else {
-            res.status(404).json({ error: 'List not found', list: {} });
+            res.status(404).json({ error: 'List not found' });
           }
         });
       }
@@ -63,7 +63,7 @@ const listController = {
           }
         });
       } else {
-        res.status(404).json({ error: 'List not found', list: {} });
+        res.status(404).json({ error: 'List not found' });
       }
     });
   },
@@ -80,11 +80,11 @@ const listController = {
             console.error(err);
             res.status(500).json({ error: 'Internal Server Error' });
           } else {
-            res.status(200);
+            res.status(200).json();
           }
         });
       } else {
-        res.status(404).json({ error: 'List not found', list: {} });
+        res.status(404).json({ error: 'List not found' });
       }
     });
   }
