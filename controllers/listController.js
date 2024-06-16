@@ -84,7 +84,7 @@ const listController = {
           }
         });
       } else {
-        res.status(404).json({ error: 'List not found' });
+        res.status(404).json({ error: 'List not found' }); 
       }
     });
   }
