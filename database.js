@@ -9,7 +9,6 @@ const db = new sqlite3.Database('./todos.db', (err) => {
 });
 
 createTablesInDB(db);
-//fillInTestData(db);
 
 function createTablesInDB(db) {
   db.run(`
@@ -39,31 +38,6 @@ function createTablesInDB(db) {
         FOREIGN KEY (todo_id) REFERENCES todos(id)
       )
     `);
-}
-
-function fillInTestData(db) {
-  db.run(`
-    INSERT INTO lists (title) VALUES
-    ('To-Do List 1'),
-    ('To-Do List 2'),
-    ('To-Do List 3')
-  `);
-
-  db.run(`
-    INSERT INTO todos (list_id, text) VALUES
-    ('1', 'My first To Do'),
-    ('1', 'Hello World'),
-    ('2', 'Test 1'),
-    ('3', 'Test 2')
-  `);
-
-  db.run(`
-    INSERT INTO notifications (list_id, todo_id, date_time) VALUES
-    ('1', '1', 'My first Notification'),
-    ('1', '1', '22.04.24 23:00'),
-    ('1', '2', 'Notification 1'),
-    ('2', '3', 'Notification 2')
-  `);
 }
 
 module.exports = db;
